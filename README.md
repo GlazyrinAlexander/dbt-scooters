@@ -114,3 +114,9 @@ Host: `localhost`, Port: `4001`, User: `postgres`, DB: `scooters`
 ---
 
 *Воспроизводимость: `uv.lock` фиксирует все транзитивные зависимости. На любой машине `uv sync` даёт идентичное окружение.*
+
+4. Активируйте PostGIS в базе PostgreSQL, если еще этого не делали:
+
+```sql
+create extension postgis schema public;
+```
