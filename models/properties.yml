@@ -36,3 +36,5 @@ models:
     description: "Trip finish parking statistics by 10 m hexagons"
   - name: "trips_users"
     description: "Sex and age"
+    config:
+      materialized: "incremental"
