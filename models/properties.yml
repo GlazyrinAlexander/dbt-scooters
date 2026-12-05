@@ -56,4 +56,8 @@ models:
     description: "Number of simultaneous rides in time"
     config:
       materialized: "incremental"
+  - name: "companies"
+    description: "Park of models"
+  - name: "companies_trips"
+    description: "popularity of companies"
   
