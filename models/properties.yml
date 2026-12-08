@@ -40,10 +40,16 @@ models:
     description: "Sex and age"
     config:
       materialized: "incremental"
+      post-hook:
+        - "analyze dbt.trips_users"
+        - sql: "vacuum dbt.trips_users"
+          transaction: false
   - name: "events_clean"
     description: "User events without duplicates"
     config:
       materialized: "incremental"
+      strategy: "merge"
+      unique_key: [ "user_id", "timestamp", "type_id" ]
   - name: "revenue_daily"
     description: "Summary daily revenue"
     config:
