@@ -15,6 +15,16 @@ sources:
           error_after:
             count: 3600
             period: "day"
+        columns:
+          - name: "user_id"
+            description: "User identifier"
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    name: "every_trip_has_user"
+                    to: "source('scooters_raw', 'users')"
+                    field: "id"
       - name: "users"
         description: "Users of scooter service"
         columns:
@@ -43,6 +53,12 @@ models:
         - columns: ["date"]
   - name: "trips_age_daily"
     description: "trips_age_daily info by user age"
+    data_tests:
+      - unique:
+          column_name: "date::text || age::text"
+      - unique_key:
+          arguments:
+            columns: [ "date", "age" ]
   - name: "trips_age_daily_stat"
     description: "trips_age_daily stat by user age"
   - name: "trips_geom"
@@ -74,7 +90,12 @@ models:
   - name: "companies"
     description: "Park of models"
   - name: "companies_trips"
-    description: "popularity of companies"
+    description: "Trip satistics by company"
+    columns:
+      - name: "company"
+        description: "Scooters manufacturing company"
+        data_tests:
+          - unique
   - name: "events_full"
     description: "User events enriched with meaningful types"
     config:
